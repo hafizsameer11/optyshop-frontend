@@ -293,6 +293,8 @@
       "caliber": "Calibre",
       "bridge": "Pont",
       "temples": "Branches",
+      "ponte": "Pont (Bridge):",
+      "asta": "Branche (Temple):",
       "features": "Caractéristiques",
       "applyFilters": "Appliquer les filtres"
     }

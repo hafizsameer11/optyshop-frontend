@@ -203,11 +203,11 @@ const Footer: React.FC = () => {
                     <div className="flex flex-col sm:flex-row items-center justify-center gap-2 text-sm text-slate-400">
                         <span>{label('footer.copyright', '© OptiShop 2025')}</span>
                         <span className="hidden sm:inline">•</span>
-                        <a href="#" className="underline hover:text-white transition-colors">
+                        <a href="/pages/terms-of-use" className="underline hover:text-white transition-colors">
                             {label('footer.termsOfUse', 'Condizioni di utilizzo')}
                         </a>
                         <span className="hidden sm:inline">•</span>
-                        <a href="#" className="underline hover:text-white transition-colors">
+                        <a href="/pages/privacy-policy" className="underline hover:text-white transition-colors">
                             {label('footer.privacyLegal', 'Privacy e note legali')}
                         </a>
                     </div>

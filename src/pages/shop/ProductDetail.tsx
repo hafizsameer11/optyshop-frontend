@@ -3143,6 +3143,14 @@ const ProductDetail = () => {
         const mmStr = mm.toString();
         const matchingCaliber = productCalibers.find(c => c.mm.toString() === mmStr)
         setSelectedCaliber(matchingCaliber || null)
+        // Update linked ponte (bridge) and asta (temple) from the selected caliber
+        if (matchingCaliber) {
+            setSelectedPonte(matchingCaliber.bridge_width || '')
+            setSelectedAsta(matchingCaliber.temple_length || '')
+        } else {
+            setSelectedPonte('')
+            setSelectedAsta('')
+        }
     }
 
     // Handler for eye hygiene variant change
@@ -4389,6 +4397,52 @@ const ProductDetail = () => {
                                                         </svg>
                                                     </div>
                                                 </div>
+                                            </div>
+                                        )}
+
+                                        {/* Linked Ponte (Bridge) and Asta (Temple) Dropdowns for Selected Caliber */}
+                                        {selectedCaliber && (
+                                            <div className="mb-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                                                {selectedPonte && (
+                                                    <div>
+                                                        <label className="mb-1 block text-xs font-medium text-gray-500">
+                                                            {t('shop.filters.bridge', 'Ponte')}
+                                                        </label>
+                                                        <select
+                                                            value={selectedPonte}
+                                                            onChange={(e) => setSelectedPonte(e.target.value)}
+                                                            disabled={true}
+                                                            className="w-full cursor-pointer appearance-none rounded-lg border border-gray-300 bg-white py-2 pl-3 pr-8 text-sm text-gray-900 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+                                                        >
+                                                            <option value="">
+                                                                {t('shop.selectBridge', 'Seleziona ponte')}
+                                                            </option>
+                                                            <option value={selectedPonte} key={selectedPonte}>
+                                                                {selectedPonte} mm
+                                                            </option>
+                                                        </select>
+                                                    </div>
+                                                )}
+                                                {selectedAsta && (
+                                                    <div>
+                                                        <label className="mb-1 block text-xs font-medium text-gray-500">
+                                                            {t('shop.filters.temples', 'Asta')}
+                                                        </label>
+                                                        <select
+                                                            value={selectedAsta}
+                                                            onChange={(e) => setSelectedAsta(e.target.value)}
+                                                            disabled={true}
+                                                            className="w-full cursor-pointer appearance-none rounded-lg border border-gray-300 bg-white py-2 pl-3 pr-8 text-sm text-gray-900 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+                                                        >
+                                                            <option value="">
+                                                                {t('shop.selectTemple', 'Seleziona asta')}
+                                                            </option>
+                                                            <option value={selectedAsta} key={selectedAsta}>
+                                                                {selectedAsta} mm
+                                                            </option>
+                                                        </select>
+                                                    </div>
+                                                )}
                                             </div>
                                         )}
 
@@ -5678,9 +5732,13 @@ const ProductDetail = () => {
                                                         onChange={(e) => {
                                                             const v = e.target.value
                                                             setSelectedCalibro(v)
-                                                            // Independent: selecting calibro does not change ponte/asta
+                                                            // Linked: selecting calibro updates ponte and asta from the same entry
                                                             if (v) handleCaliberChange(v)
-                                                            else setSelectedCaliber(null)
+                                                            else {
+                                                                setSelectedCaliber(null)
+                                                                setSelectedPonte('')
+                                                                setSelectedAsta('')
+                                                            }
                                                         }}
                                                         className="w-full cursor-pointer appearance-none rounded-lg border border-gray-300 bg-white py-2 pl-3 pr-8 text-sm text-gray-900 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
                                                     >
@@ -5695,7 +5753,7 @@ const ProductDetail = () => {
                                                     </select>
                                                 </div>
                                             )}
-                                            {frameMeasurementOptions.ponte.length > 0 && (
+                                            {selectedCaliber && selectedPonte && (
                                                 <div>
                                                     <label className="mb-1.5 block text-xs font-medium text-gray-500">
                                                         {t('shop.filters.bridge', 'Ponte')}
@@ -5703,20 +5761,19 @@ const ProductDetail = () => {
                                                     <select
                                                         value={selectedPonte}
                                                         onChange={(e) => setSelectedPonte(e.target.value)}
+                                                        disabled={true}
                                                         className="w-full cursor-pointer appearance-none rounded-lg border border-gray-300 bg-white py-2 pl-3 pr-8 text-sm text-gray-900 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
                                                     >
                                                         <option value="">
                                                             {t('shop.selectBridge', 'Seleziona ponte')}
                                                         </option>
-                                                        {frameMeasurementOptions.ponte.map((mm) => (
-                                                            <option key={mm} value={mm}>
-                                                                {mm} mm
-                                                            </option>
-                                                        ))}
+                                                        <option value={selectedPonte} key={selectedPonte}>
+                                                            {selectedPonte} mm
+                                                        </option>
                                                     </select>
                                                 </div>
                                             )}
-                                            {frameMeasurementOptions.asta.length > 0 && (
+                                            {selectedCaliber && selectedAsta && (
                                                 <div>
                                                     <label className="mb-1.5 block text-xs font-medium text-gray-500">
                                                         {t('shop.filters.temples', 'Asta')}
@@ -5724,16 +5781,15 @@ const ProductDetail = () => {
                                                     <select
                                                         value={selectedAsta}
                                                         onChange={(e) => setSelectedAsta(e.target.value)}
+                                                        disabled={true}
                                                         className="w-full cursor-pointer appearance-none rounded-lg border border-gray-300 bg-white py-2 pl-3 pr-8 text-sm text-gray-900 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
                                                     >
                                                         <option value="">
                                                             {t('shop.selectTemple', 'Seleziona asta')}
                                                         </option>
-                                                        {frameMeasurementOptions.asta.map((mm) => (
-                                                            <option key={mm} value={mm}>
-                                                                {mm} mm
-                                                            </option>
-                                                        ))}
+                                                        <option value={selectedAsta} key={selectedAsta}>
+                                                            {selectedAsta} mm
+                                                        </option>
                                                     </select>
                                                 </div>
                                             )}

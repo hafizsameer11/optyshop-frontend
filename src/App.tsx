@@ -59,6 +59,8 @@ const CustomerProfile = lazy(() => import('./pages/customer/Profile'))
 const CustomerTransactions = lazy(() => import('./pages/customer/Transactions'))
 const TransactionDetail = lazy(() => import('./pages/customer/TransactionDetail'))
 const PageDetail = lazy(() => import('./pages/cms/PageDetail'))
+const PrivacyPolicy = lazy(() => import('./pages/cms/PrivacyPolicy'))
+const TermsOfService = lazy(() => import('./pages/cms/TermsOfService'))
 const SearchResults = lazy(() => import('./pages/SearchResults'))
 const SubcategoryFilterTest = lazy(() => import('./components/debug/SubcategoryFilterTest'))
 
@@ -112,6 +114,8 @@ function App() {
                         <Route path="/guides-and-webinars" element={<GuidesAndWebinars />} />
                         <Route path="/blog" element={<Blog />} />
                         <Route path="/blog/:slug" element={<BlogDetail />} />
+                        <Route path="/pages/privacy-policy" element={<PrivacyPolicy />} />
+                        <Route path="/pages/terms-of-use" element={<TermsOfService />} />
                         <Route path="/pages/:slug" element={<PageDetail />} />
                         <Route path="/our-history" element={<OurHistory />} />
                         <Route path="/our-technology" element={<OurTechnology />} />

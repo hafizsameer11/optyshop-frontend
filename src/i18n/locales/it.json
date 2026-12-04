@@ -307,6 +307,8 @@
       "caliber": "Calibro",
       "bridge": "Ponte",
       "temples": "Aste",
+      "ponte": "Ponte (Bridge):",
+      "asta": "Asta (Temple):",
       "features": "Caratteristiche",
       "applyFilters": "Applica filtri"
     }

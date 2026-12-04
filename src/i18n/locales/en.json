@@ -260,6 +260,8 @@
       "caliber": "Caliber",
       "bridge": "Bridge",
       "temples": "Temples",
+      "ponte": "Ponte (Bridge):",
+      "asta": "Asta (Temple):",
       "features": "Features",
       "applyFilters": "Apply filters"
     }

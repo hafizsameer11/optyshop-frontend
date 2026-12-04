@@ -293,6 +293,8 @@
       "caliber": "Kaliber",
       "bridge": "Steg",
       "temples": "Bügel",
+      "ponte": "Steg (Bridge):",
+      "asta": "Bügel (Temple):",
       "features": "Eigenschaften",
       "applyFilters": "Filter anwenden"
     }
