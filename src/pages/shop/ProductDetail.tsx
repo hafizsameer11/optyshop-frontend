@@ -384,6 +384,10 @@ const ProductDetail = () => {
                         bridge_width: caliber.bridge_width ?? caliber.ponte ?? null,
                         temple_length: caliber.temple_length ?? caliber.asta ?? null,
                         frame_width: caliber.frame_width ?? null,
+                        // Multiple linked ponte/asta/frame_width values for this caliber
+                        bridge_widths: caliber.bridge_widths || null,
+                        temple_lengths: caliber.temple_lengths || null,
+                        frame_widths: caliber.frame_widths || null,
                         price: caliber.price,
                         stock_quantity: caliber.stock_quantity,
                         is_active: caliber.is_active !== false
