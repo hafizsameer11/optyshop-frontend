@@ -669,7 +669,11 @@ export const getProductCalibers = async (id: number | string): Promise<MMCaliber
     );
 
     if (response.success && response.data) {
-      return (response.data as any).calibers || [];
+      // Backend returns data as the array directly: { success, message, data: [...] }
+      const data = response.data as any;
+      if (Array.isArray(data)) return data as MMCaliber[];
+      if (Array.isArray(data.calibers)) return data.calibers as MMCaliber[];
+      return [];
     }
 
     console.error('Failed to fetch product calibers:', response.message);
@@ -769,7 +773,11 @@ export const adminGetProductCalibers = async (productId: number | string): Promi
     );
 
     if (response.success && response.data) {
-      return (response.data as any).calibers || [];
+      // Backend returns data as the array directly: { success, message, data: [...] }
+      const data = response.data as any;
+      if (Array.isArray(data)) return data as MMCaliber[];
+      if (Array.isArray(data.calibers)) return data.calibers as MMCaliber[];
+      return [];
     }
 
     console.error('Failed to fetch product calibers:', response.message);

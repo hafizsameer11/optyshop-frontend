@@ -60,6 +60,17 @@ function sortOptometricStringList(values: string[]): string[] {
     })
 }
 
+/** Parse bridge_widths / temple_lengths / frame_widths which may arrive as array or comma-separated string. */
+function parseMmValues(raw: any): string[] {
+  if (raw == null) return []
+  if (Array.isArray(raw)) {
+    return raw.map(String).filter((v) => String(v).trim() !== '')
+  }
+  const s = String(raw).trim()
+  if (s === '') return []
+  return s.split(/[,\s]+/).map((v) => v.trim()).filter(Boolean)
+}
+
 type PerEyeLensField = 'bc' | 'dia' | 'pwr'
 
 function lensFieldKey(eye: 'right' | 'left', field: PerEyeLensField): string {
@@ -384,10 +395,10 @@ const ProductDetail = () => {
                         bridge_width: caliber.bridge_width ?? caliber.ponte ?? null,
                         temple_length: caliber.temple_length ?? caliber.asta ?? null,
                         frame_width: caliber.frame_width ?? null,
-                        // Multiple linked ponte/asta/frame_width values for this caliber
-                        bridge_widths: caliber.bridge_widths || null,
-                        temple_lengths: caliber.temple_lengths || null,
-                        frame_widths: caliber.frame_widths || null,
+                        // Multiple linked ponte/asta/frame_width values for this caliber (array or comma-string)
+                        bridge_widths: parseMmValues(caliber.bridge_widths ?? caliber.bridge_width),
+                        temple_lengths: parseMmValues(caliber.temple_lengths ?? caliber.temple_length),
+                        frame_widths: parseMmValues(caliber.frame_widths ?? caliber.frame_width),
                         price: caliber.price,
                         stock_quantity: caliber.stock_quantity,
                         is_active: caliber.is_active !== false
@@ -3154,9 +3165,9 @@ const ProductDetail = () => {
         if (matchingCaliber) {
             setSelectedPonte(matchingCaliber.bridge_width || '')
             setSelectedAsta(matchingCaliber.temple_length || '')
-            // Populate available ponte/asta options from the caliber's arrays
-            const bridges = matchingCaliber.bridge_widths || (matchingCaliber.bridge_width ? [String(matchingCaliber.bridge_width)] : [])
-            const temples = matchingCaliber.temple_lengths || (matchingCaliber.temple_length ? [String(matchingCaliber.temple_length)] : [])
+            // Populate available ponte/asta options from the caliber's arrays (handles array or comma-string)
+            const bridges = parseMmValues(matchingCaliber.bridge_widths ?? matchingCaliber.bridge_width)
+            const temples = parseMmValues(matchingCaliber.temple_lengths ?? matchingCaliber.temple_length)
             setPonteOptions(bridges)
             setAstaOptions(temples)
         } else {
