@@ -309,6 +309,10 @@
       "temples": "Aste",
       "ponte": "Ponte (Bridge):",
       "asta": "Asta (Temple):",
+      "noValue": "Nessun valore",
+      "selectCaliberFirst": "Seleziona prima il calibro",
+      "noPonte": "Nessun valore ponte",
+      "noAsta": "Nessun valore asta",
       "features": "Caratteristiche",
       "applyFilters": "Applica filtri"
     }

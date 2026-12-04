@@ -150,6 +150,12 @@ export interface MMCaliber {
   bridge_width?: number | string | null;
   temple_length?: number | string | null;
   frame_width?: number | string | null;
+  /** Multiple ponte (bridge) values for this caliber */
+  bridge_widths?: string[];
+  /** Multiple asta (temple) values for this caliber */
+  temple_lengths?: string[];
+  /** Multiple frame width values for this caliber */
+  frame_widths?: string[];
   /** Legacy field. Calibers are size options only and must never drive the displayed image. */
   image_url?: string;
   price?: number | null;

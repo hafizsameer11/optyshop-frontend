@@ -295,6 +295,10 @@
       "temples": "Hastes",
       "ponte": "Ponte (Bridge):",
       "asta": "Haste (Temple):",
+      "noValue": "Sem valor",
+      "selectCaliberFirst": "Selecione primeiro o calibre",
+      "noPonte": "Sem valores de ponte",
+      "noAsta": "Sem valores de haste",
       "features": "Características",
       "applyFilters": "Aplicar filtros"
     }

@@ -262,6 +262,10 @@
       "temples": "Temples",
       "ponte": "Ponte (Bridge):",
       "asta": "Asta (Temple):",
+      "noValue": "No value",
+      "selectCaliberFirst": "Select caliber first",
+      "noPonte": "No ponte values",
+      "noAsta": "No asta values",
       "features": "Features",
       "applyFilters": "Apply filters"
     }

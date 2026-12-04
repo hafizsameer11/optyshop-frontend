@@ -329,6 +329,9 @@ const ProductDetail = () => {
     const [selectedCalibro, setSelectedCalibro] = useState<string>('')
     const [selectedPonte, setSelectedPonte] = useState<string>('')
     const [selectedAsta, setSelectedAsta] = useState<string>('')
+    // Available ponte and asta options for the currently selected caliber
+    const [ponteOptions, setPonteOptions] = useState<string[]>([])
+    const [astaOptions, setAstaOptions] = useState<string[]>([])
 
     // Eye Hygiene Variants State
     const [productEyeHygieneVariants, setProductEyeHygieneVariants] = useState<EyeHygieneVariant[]>([])
@@ -3147,9 +3150,16 @@ const ProductDetail = () => {
         if (matchingCaliber) {
             setSelectedPonte(matchingCaliber.bridge_width || '')
             setSelectedAsta(matchingCaliber.temple_length || '')
+            // Populate available ponte/asta options from the caliber's arrays
+            const bridges = matchingCaliber.bridge_widths || (matchingCaliber.bridge_width ? [String(matchingCaliber.bridge_width)] : [])
+            const temples = matchingCaliber.temple_lengths || (matchingCaliber.temple_length ? [String(matchingCaliber.temple_length)] : [])
+            setPonteOptions(bridges)
+            setAstaOptions(temples)
         } else {
             setSelectedPonte('')
             setSelectedAsta('')
+            setPonteOptions([])
+            setAstaOptions([])
         }
     }
 
@@ -4401,50 +4411,56 @@ const ProductDetail = () => {
                                         )}
 
                                         {/* Linked Ponte (Bridge) and Asta (Temple) Dropdowns for Selected Caliber */}
-                                        {selectedCaliber && (
-                                            <div className="mb-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                                                {selectedPonte && (
-                                                    <div>
-                                                        <label className="mb-1 block text-xs font-medium text-gray-500">
-                                                            {t('shop.filters.bridge', 'Ponte')}
-                                                        </label>
-                                                        <select
-                                                            value={selectedPonte}
-                                                            onChange={(e) => setSelectedPonte(e.target.value)}
-                                                            disabled={true}
-                                                            className="w-full cursor-pointer appearance-none rounded-lg border border-gray-300 bg-white py-2 pl-3 pr-8 text-sm text-gray-900 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
-                                                        >
-                                                            <option value="">
-                                                                {t('shop.selectBridge', 'Seleziona ponte')}
-                                                            </option>
-                                                            <option value={selectedPonte} key={selectedPonte}>
-                                                                {selectedPonte} mm
-                                                            </option>
-                                                        </select>
-                                                    </div>
-                                                )}
-                                                {selectedAsta && (
-                                                    <div>
-                                                        <label className="mb-1 block text-xs font-medium text-gray-500">
-                                                            {t('shop.filters.temples', 'Asta')}
-                                                        </label>
-                                                        <select
-                                                            value={selectedAsta}
-                                                            onChange={(e) => setSelectedAsta(e.target.value)}
-                                                            disabled={true}
-                                                            className="w-full cursor-pointer appearance-none rounded-lg border border-gray-300 bg-white py-2 pl-3 pr-8 text-sm text-gray-900 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
-                                                        >
-                                                            <option value="">
-                                                                {t('shop.selectTemple', 'Seleziona asta')}
-                                                            </option>
-                                                            <option value={selectedAsta} key={selectedAsta}>
-                                                                {selectedAsta} mm
-                                                            </option>
-                                                        </select>
-                                                    </div>
-                                                )}
+                                        <div className="mb-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                                            <div>
+                                                <label className="mb-1 block text-xs font-medium text-gray-500">
+                                                    {t('shop.filters.bridge', 'Ponte')}
+                                                </label>
+                                                <select
+                                                    value={selectedPonte}
+                                                    onChange={(e) => setSelectedPonte(e.target.value)}
+                                                    disabled={ponteOptions.length === 0}
+                                                    className={`w-full appearance-none rounded-lg border py-2 pl-3 pr-8 text-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500 ${ponteOptions.length > 0 ? 'border-gray-300 bg-white text-gray-900' : 'border-gray-200 bg-gray-50 text-gray-400'}`}
+                                                >
+                                                    <option value="">
+                                                        {ponteOptions.length > 0
+                                                            ? t('shop.selectBridge', 'Seleziona ponte')
+                                                            : selectedCaliber
+                                                            ? t('shop.noPonte', 'No ponte values')
+                                                            : t('shop.selectCaliberFirst', 'Select caliber first')}
+                                                    </option>
+                                                    {ponteOptions.map((pv) => (
+                                                        <option key={pv} value={pv}>
+                                                            {pv} mm
+                                                        </option>
+                                                    ))}
+                                                </select>
                                             </div>
-                                        )}
+                                            <div>
+                                                <label className="mb-1 block text-xs font-medium text-gray-500">
+                                                    {t('shop.filters.temples', 'Asta')}
+                                                </label>
+                                                <select
+                                                    value={selectedAsta}
+                                                    onChange={(e) => setSelectedAsta(e.target.value)}
+                                                    disabled={astaOptions.length === 0}
+                                                    className={`w-full appearance-none rounded-lg border py-2 pl-3 pr-8 text-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500 ${astaOptions.length > 0 ? 'border-gray-300 bg-white text-gray-900' : 'border-gray-200 bg-gray-50 text-gray-400'}`}
+                                                >
+                                                    <option value="">
+                                                        {astaOptions.length > 0
+                                                            ? t('shop.selectTemple', 'Seleziona asta')
+                                                            : selectedCaliber
+                                                            ? t('shop.noAsta', 'No asta values')
+                                                            : t('shop.selectCaliberFirst', 'Select caliber first')}
+                                                    </option>
+                                                    {astaOptions.map((av) => (
+                                                        <option key={av} value={av}>
+                                                            {av} mm
+                                                        </option>
+                                                    ))}
+                                                </select>
+                                            </div>
+                                        </div>
 
                                         {/* Eye Hygiene Variants Selection */}
                                         {productEyeHygieneVariants.length > 0 && (
@@ -5753,46 +5769,54 @@ const ProductDetail = () => {
                                                     </select>
                                                 </div>
                                             )}
-                                            {selectedCaliber && selectedPonte && (
-                                                <div>
-                                                    <label className="mb-1.5 block text-xs font-medium text-gray-500">
-                                                        {t('shop.filters.bridge', 'Ponte')}
-                                                    </label>
-                                                    <select
-                                                        value={selectedPonte}
-                                                        onChange={(e) => setSelectedPonte(e.target.value)}
-                                                        disabled={true}
-                                                        className="w-full cursor-pointer appearance-none rounded-lg border border-gray-300 bg-white py-2 pl-3 pr-8 text-sm text-gray-900 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
-                                                    >
-                                                        <option value="">
-                                                            {t('shop.selectBridge', 'Seleziona ponte')}
+                                            <div>
+                                                <label className="mb-1.5 block text-xs font-medium text-gray-500">
+                                                    {t('shop.filters.bridge', 'Ponte')}
+                                                </label>
+                                                <select
+                                                    value={selectedPonte}
+                                                    onChange={(e) => setSelectedPonte(e.target.value)}
+                                                    disabled={ponteOptions.length === 0}
+                                                    className={`w-full appearance-none rounded-lg border py-2 pl-3 pr-8 text-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500 ${ponteOptions.length > 0 ? 'border-gray-300 bg-white text-gray-900' : 'border-gray-200 bg-gray-50 text-gray-400'}`}
+                                                >
+                                                    <option value="">
+                                                        {ponteOptions.length > 0
+                                                            ? t('shop.selectBridge', 'Seleziona ponte')
+                                                            : selectedCalibro
+                                                            ? t('shop.noPonte', 'No ponte values')
+                                                            : t('shop.selectCaliberFirst', 'Select caliber first')}
+                                                    </option>
+                                                    {ponteOptions.map((pv) => (
+                                                        <option key={pv} value={pv}>
+                                                            {pv} mm
                                                         </option>
-                                                        <option value={selectedPonte} key={selectedPonte}>
-                                                            {selectedPonte} mm
+                                                    ))}
+                                                </select>
+                                            </div>
+                                            <div>
+                                                <label className="mb-1.5 block text-xs font-medium text-gray-500">
+                                                    {t('shop.filters.temples', 'Asta')}
+                                                </label>
+                                                <select
+                                                    value={selectedAsta}
+                                                    onChange={(e) => setSelectedAsta(e.target.value)}
+                                                    disabled={astaOptions.length === 0}
+                                                    className={`w-full appearance-none rounded-lg border py-2 pl-3 pr-8 text-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500 ${astaOptions.length > 0 ? 'border-gray-300 bg-white text-gray-900' : 'border-gray-200 bg-gray-50 text-gray-400'}`}
+                                                >
+                                                    <option value="">
+                                                        {astaOptions.length > 0
+                                                            ? t('shop.selectTemple', 'Seleziona asta')
+                                                            : selectedCalibro
+                                                            ? t('shop.noAsta', 'No asta values')
+                                                            : t('shop.selectCaliberFirst', 'Select caliber first')}
+                                                    </option>
+                                                    {astaOptions.map((av) => (
+                                                        <option key={av} value={av}>
+                                                            {av} mm
                                                         </option>
-                                                    </select>
-                                                </div>
-                                            )}
-                                            {selectedCaliber && selectedAsta && (
-                                                <div>
-                                                    <label className="mb-1.5 block text-xs font-medium text-gray-500">
-                                                        {t('shop.filters.temples', 'Asta')}
-                                                    </label>
-                                                    <select
-                                                        value={selectedAsta}
-                                                        onChange={(e) => setSelectedAsta(e.target.value)}
-                                                        disabled={true}
-                                                        className="w-full cursor-pointer appearance-none rounded-lg border border-gray-300 bg-white py-2 pl-3 pr-8 text-sm text-gray-900 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
-                                                    >
-                                                        <option value="">
-                                                            {t('shop.selectTemple', 'Seleziona asta')}
-                                                        </option>
-                                                        <option value={selectedAsta} key={selectedAsta}>
-                                                            {selectedAsta} mm
-                                                        </option>
-                                                    </select>
-                                                </div>
-                                            )}
+                                                    ))}
+                                                </select>
+                                            </div>
                                         </div>
                                     )}
 

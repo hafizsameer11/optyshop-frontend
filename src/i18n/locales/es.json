@@ -295,6 +295,10 @@
       "temples": "Patillas",
       "ponte": "Puente (Bridge):",
       "asta": "Varilla (Temple):",
+      "noValue": "Sin valor",
+      "selectCaliberFirst": "Selecciona primero el calibre",
+      "noPonte": "Sin valores de puente",
+      "noAsta": "Sin valores de varilla",
       "features": "Características",
       "applyFilters": "Aplicar filtros"
     }

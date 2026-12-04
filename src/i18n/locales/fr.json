@@ -295,6 +295,10 @@
       "temples": "Branches",
       "ponte": "Pont (Bridge):",
       "asta": "Branche (Temple):",
+      "noValue": "Aucune valeur",
+      "selectCaliberFirst": "Sélectionnez d'abord le calibre",
+      "noPonte": "Aucune valeur de pont",
+      "noAsta": "Aucune valeur de branche",
       "features": "Caractéristiques",
       "applyFilters": "Appliquer les filtres"
     }
