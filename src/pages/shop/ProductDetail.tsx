@@ -64,11 +64,11 @@ function sortOptometricStringList(values: string[]): string[] {
 function parseMmValues(raw: any): string[] {
   if (raw == null) return []
   if (Array.isArray(raw)) {
-    return raw.map(String).filter((v) => String(v).trim() !== '')
+    return Array.from(new Set(raw.map(String).map((v) => v.trim()).filter(Boolean)))
   }
   const s = String(raw).trim()
   if (s === '') return []
-  return s.split(/[,\s]+/).map((v) => v.trim()).filter(Boolean)
+  return Array.from(new Set(s.split(/[,\s]+/).map((v) => v.trim()).filter(Boolean)))
 }
 
 type PerEyeLensField = 'bc' | 'dia' | 'pwr'
@@ -343,6 +343,17 @@ const ProductDetail = () => {
     // Available ponte and asta options for the currently selected caliber
     const [ponteOptions, setPonteOptions] = useState<string[]>([])
     const [astaOptions, setAstaOptions] = useState<string[]>([])
+    const [showMeasurementGuide, setShowMeasurementGuide] = useState(false)
+    const [hasOpenedMeasurementGuide, setHasOpenedMeasurementGuide] = useState(() => {
+        if (typeof window === 'undefined') return false
+        return window.localStorage.getItem('optyshop_measurement_guide_seen') === 'true'
+    })
+
+    const openMeasurementGuide = () => {
+        setShowMeasurementGuide(true)
+        setHasOpenedMeasurementGuide(true)
+        window.localStorage.setItem('optyshop_measurement_guide_seen', 'true')
+    }
 
     // Eye Hygiene Variants State
     const [productEyeHygieneVariants, setProductEyeHygieneVariants] = useState<EyeHygieneVariant[]>([])
@@ -1040,8 +1051,9 @@ const ProductDetail = () => {
         const isFrameProduct = frameProductTypes.includes(productType.toLowerCase())
         const isAccessory = productType.toLowerCase() === 'accessory'
         
-        // Frames/sunglasses only — not eye hygiene, contact lens, or accessories
-        const shouldShow = !isEyeHygiene && !isContactLens && !isAccessory && isFrameProduct
+        // Measurements can also be configured for contact lenses. Eye hygiene and accessories do not use them.
+        const isContactLensProduct = ['contact_lens', 'contact-lenses'].includes(productType.toLowerCase())
+        const shouldShow = !isEyeHygiene && !isAccessory && (isFrameProduct || isContactLensProduct)
         
         const result = shouldShow
         
@@ -1049,6 +1061,7 @@ const ProductDetail = () => {
             productName: p.name,
             productType,
             isFrameProduct,
+            isContactLensProduct,
             isEyeHygiene,
             isContactLens,
             shouldShow,
@@ -3159,15 +3172,17 @@ const ProductDetail = () => {
     const handleCaliberChange = (mm: number | string) => {
         // Size selection only: never touches the gallery or the image the user is viewing.
         const mmStr = mm.toString();
-        const matchingCaliber = productCalibers.find(c => c.mm.toString() === mmStr)
+        const matchingCaliber = productCalibers.find((c) =>
+            String(c.mm) === mmStr && String(c.dimension || 'calibro').toLowerCase() === 'calibro'
+        )
         setSelectedCaliber(matchingCaliber || null)
         // Update linked ponte (bridge) and asta (temple) from the selected caliber
         if (matchingCaliber) {
-            setSelectedPonte(matchingCaliber.bridge_width || '')
-            setSelectedAsta(matchingCaliber.temple_length || '')
             // Populate available ponte/asta options from the caliber's arrays (handles array or comma-string)
             const bridges = parseMmValues(matchingCaliber.bridge_widths ?? matchingCaliber.bridge_width)
             const temples = parseMmValues(matchingCaliber.temple_lengths ?? matchingCaliber.temple_length)
+            setSelectedPonte(bridges[0] || '')
+            setSelectedAsta(temples[0] || '')
             setPonteOptions(bridges)
             setAstaOptions(temples)
         } else {
@@ -4119,8 +4134,8 @@ const ProductDetail = () => {
             
             
             {/* Product Details */}
-            <section className="pt-24 py-4 md:pt-24 md:py-6 px-4 sm:px-6" style={{ scrollMarginTop: '80px' }}>
-                <div className="w-[90%] mx-auto max-w-7xl">
+            <section className="pt-24 py-4 md:pt-24 md:py-6 px-3 sm:px-6" style={{ scrollMarginTop: '80px' }}>
+                <div className="w-full min-w-0 mx-auto max-w-7xl">
                     {isContactLens ? (
                         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
                             {/* Product Images - Left Side */}
@@ -4387,8 +4402,12 @@ const ProductDetail = () => {
                                         {/* MM Caliber Selection - Dropdown */}
                                         {shouldShowCalibers && !shouldShowFrameMeasurements && (
                                             <div className="mb-4">
-                                                <label className="block text-sm font-semibold text-blue-950 mb-2">
+                                                <label className="mb-2 flex items-center gap-1.5 text-sm font-semibold text-blue-950">
                                                     {t('shop.selectCaliber', 'Select Size (MM)')}
+                                                    <button type="button" onClick={openMeasurementGuide} className={`relative inline-flex h-8 items-center gap-1 rounded-full px-2 text-sm font-bold shadow-sm transition ${hasOpenedMeasurementGuide ? 'bg-blue-100 text-blue-700 hover:bg-blue-200' : 'bg-blue-600 text-white hover:bg-blue-700 animate-pulse ring-4 ring-blue-200'}`} aria-label="Open measurement guide for Caliber, Ponte, and Asta" title="Measurement guide">
+                                                        <span aria-hidden="true" className="text-base">ⓘ</span>
+                                                        <span className="text-xs">Guide</span>
+                                                    </button>
                                                 </label>
                                                 <div className="relative">
                                                     <select
@@ -4405,7 +4424,7 @@ const ProductDetail = () => {
                                                             Select frame size...
                                                         </option>
                                                         {productCalibers
-                                                            .filter(c => c.is_active !== false)
+                                                            .filter(c => c.is_active !== false && String(c.dimension || 'calibro').toLowerCase() === 'calibro')
                                                             .sort((a, b) => Number(a.mm) - Number(b.mm))
                                                             .map((caliber) => (
                                                                 <option 
@@ -4428,7 +4447,7 @@ const ProductDetail = () => {
                                         {/* Linked Ponte (Bridge) and Asta (Temple) Dropdowns for Selected Caliber */}
                                         <div className="mb-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
                                             <div>
-                                                <label className="mb-1 block text-xs font-medium text-gray-500">
+                                                <label className="mb-1 flex items-center gap-1 text-xs font-medium text-gray-500">
                                                     {t('shop.filters.bridge', 'Ponte')}
                                                 </label>
                                                 <select
@@ -4452,7 +4471,7 @@ const ProductDetail = () => {
                                                 </select>
                                             </div>
                                             <div>
-                                                <label className="mb-1 block text-xs font-medium text-gray-500">
+                                                <label className="mb-1 flex items-center gap-1 text-xs font-medium text-gray-500">
                                                     {t('shop.filters.temples', 'Asta')}
                                                 </label>
                                                 <select
@@ -5490,7 +5509,7 @@ const ProductDetail = () => {
                         </div>
                     ) : (
                         <>
-                            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
+                            <div className="grid min-w-0 grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-12">
                             {/* Product Images (Left Column) */}
                             <div>
                                 {(() => {
@@ -5587,9 +5606,9 @@ const ProductDetail = () => {
                                             : imagesArray[safeSelectedIndex]
 
                                     return (
-                                        <div className="flex gap-4 mb-6">
+                                        <div className="grid min-w-0 grid-cols-[4rem_minmax(0,1fr)] gap-3 mb-6 sm:grid-cols-[6rem_minmax(0,1fr)] sm:gap-4">
                                             {/* Left: Small thumbnails stacked vertically */}
-                                            <div className="flex flex-col gap-3">
+                                            <div className="flex min-w-0 flex-col gap-2 sm:gap-3">
                                                 {imagesArray.map((image, index) => (
                                                     <button
                                                         key={`${index}-${selectedSizeVolumeVariant?.id || 'no-variant'}-${selectedEyeHygieneVariant?.id || 'no-eye-variant'}`}
@@ -5597,7 +5616,7 @@ const ProductDetail = () => {
                                                             setSelectedImageIndex(index)
                                                             setIsManuallySelectingImage(true) // User is manually selecting
                                                         }}
-                                                        className={`relative w-24 h-24 rounded-xl overflow-hidden border-2 transition-all duration-200 flex items-center justify-center ${index === safeSelectedIndex
+                                                        className={`relative h-16 w-16 shrink-0 rounded-xl overflow-hidden border-2 transition-all duration-200 flex items-center justify-center sm:h-24 sm:w-24 ${index === safeSelectedIndex
                                                             ? 'border-blue-950 ring-2 ring-blue-100 scale-105 shadow-md'
                                                             : 'border-gray-200 hover:border-blue-200'
                                                             }`}
@@ -5616,7 +5635,7 @@ const ProductDetail = () => {
                                             </div>
 
                                             {/* Right: Large main image display area */}
-                                            <div className="flex-1">
+                                            <div className="min-w-0">
                                                 <div className="relative aspect-square bg-white rounded-2xl overflow-hidden shadow-inner border border-slate-200/80 flex items-center justify-center">
                                                     <img
                                                         key={`product-${product.id}-img-${safeSelectedIndex}-${selectedColor || 'default'}-${selectedSizeVolumeVariant?.id || 'no-variant'}-${selectedEyeHygieneVariant?.id || 'no-eye-variant'}`}
@@ -5739,7 +5758,7 @@ const ProductDetail = () => {
                             </div>
 
                             {/* Product Info (Right Column) */}
-                            <div>
+                            <div className="min-w-0">
                                 <div className="mb-6">
                                     {productBrandEyebrow ? (
                                         <p className="text-sm font-bold text-blue-600 uppercase tracking-widest mb-2 px-1">
@@ -5752,10 +5771,18 @@ const ProductDetail = () => {
 
                                     {/* Calibro / Ponte / Asta — under model name (frame products) */}
                                     {shouldShowFrameMeasurements && (
-                                        <div className="mb-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
+                                        <div className="mb-4 rounded-xl border border-blue-100 bg-blue-50/50 p-3">
+                                            <div className="mb-2 flex items-center justify-between gap-3">
+                                                <p className="text-sm font-semibold text-blue-950">Frame measurements</p>
+                                                <button type="button" onClick={openMeasurementGuide} className={`relative inline-flex min-h-9 items-center gap-1.5 rounded-full px-3 text-sm font-bold shadow-sm transition ${hasOpenedMeasurementGuide ? 'bg-blue-100 text-blue-700 hover:bg-blue-200' : 'bg-blue-600 text-white hover:bg-blue-700 animate-pulse ring-4 ring-blue-200'}`} aria-label="Open measurement guide for Caliber, Ponte, and Asta" title="Measurement guide">
+                                                    <span aria-hidden="true" className="text-lg">ⓘ</span>
+                                                    <span>Size guide</span>
+                                                </button>
+                                            </div>
+                                            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                                             {frameMeasurementOptions.calibro.length > 0 && (
                                                 <div>
-                                                    <label className="mb-1.5 block text-xs font-medium text-gray-500">
+                                                    <label className="mb-1.5 flex items-center gap-1 text-xs font-medium text-gray-500">
                                                         {t('shop.filters.caliber', 'Calibro')}
                                                     </label>
                                                     <select
@@ -5785,7 +5812,7 @@ const ProductDetail = () => {
                                                 </div>
                                             )}
                                             <div>
-                                                <label className="mb-1.5 block text-xs font-medium text-gray-500">
+                                                <label className="mb-1.5 flex items-center gap-1 text-xs font-medium text-gray-500">
                                                     {t('shop.filters.bridge', 'Ponte')}
                                                 </label>
                                                 <select
@@ -5809,7 +5836,7 @@ const ProductDetail = () => {
                                                 </select>
                                             </div>
                                             <div>
-                                                <label className="mb-1.5 block text-xs font-medium text-gray-500">
+                                                <label className="mb-1.5 flex items-center gap-1 text-xs font-medium text-gray-500">
                                                     {t('shop.filters.temples', 'Asta')}
                                                 </label>
                                                 <select
@@ -5831,6 +5858,7 @@ const ProductDetail = () => {
                                                         </option>
                                                     ))}
                                                 </select>
+                                            </div>
                                             </div>
                                         </div>
                                     )}
@@ -6032,7 +6060,7 @@ const ProductDetail = () => {
                                                         {/* Caliber (MM) Selector for Frames/Glasses */}
                                                         {productCalibers.length > 0 && (
                                                             <div className="flex flex-col">
-                                                                <label className="text-xs font-bold text-gray-700 uppercase mb-2">
+                                                                <label className="mb-2 flex items-center gap-1 text-xs font-bold uppercase text-gray-700">
                                                                     Frame Size (mm) <span className="text-red-500">*</span>
                                                                 </label>
                                                                 <select
@@ -6043,7 +6071,7 @@ const ProductDetail = () => {
                                                                 >
                                                                     <option value="">Select Frame Size</option>
                                                                     {productCalibers
-                                                                        .filter(c => c.is_active !== false)
+                                                                        .filter(c => c.is_active !== false && String(c.dimension || 'calibro').toLowerCase() === 'calibro')
                                                                         .sort((a, b) => Number(a.mm) - Number(b.mm))
                                                                         .map((caliber) => (
                                                                             <option key={caliber.mm} value={caliber.mm}>
@@ -6838,6 +6866,35 @@ const ProductDetail = () => {
                 onClose={() => setShowTryOn(false)}
                 selectedProduct={product}
             />
+
+            {showMeasurementGuide && (
+                <div
+                    className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/70 p-3 sm:p-6"
+                    role="dialog"
+                    aria-modal="true"
+                    aria-label="Eyeglass frame measurement guide"
+                    onMouseDown={() => setShowMeasurementGuide(false)}
+                >
+                    <div
+                        className="relative max-h-[94vh] w-full max-w-5xl overflow-auto rounded-xl bg-white p-3 shadow-2xl sm:p-5"
+                        onMouseDown={(event) => event.stopPropagation()}
+                    >
+                        <button
+                            type="button"
+                            onClick={() => setShowMeasurementGuide(false)}
+                            className="absolute right-2 top-2 z-10 rounded-full bg-slate-900/80 px-3 py-1.5 text-sm font-semibold text-white hover:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 sm:right-4 sm:top-4"
+                            aria-label="Close frame measurement guide"
+                        >
+                            Close
+                        </button>
+                        <img
+                            src="/assets/images/eyeglass-frame-measurements-guide.png"
+                            alt="Guide showing lens width, bridge width, and temple length on eyeglass frames"
+                            className="h-auto max-h-[88vh] w-full object-contain"
+                        />
+                    </div>
+                </div>
+            )}
         </div>
     )
 }

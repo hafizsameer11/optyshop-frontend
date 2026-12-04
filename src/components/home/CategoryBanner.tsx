@@ -262,24 +262,24 @@ const CategoryBanner: React.FC<CategoryBannerProps> = ({
                         return (
                             <div
                                 key={banner.id || index}
-                                className="relative h-full min-h-0 w-full min-w-full shrink-0 grow-0 basis-full cursor-pointer bg-slate-100"
+                                className="relative h-full min-h-0 w-full min-w-full shrink-0 grow-0 basis-full cursor-pointer bg-white"
                                 onClick={() => handleBannerClick(banner)}
                             >
                                 {/* Full image in the slot — no side cropping */}
                                 <div
-                                    className="absolute inset-0 hidden h-full w-full bg-slate-100 md:block"
+                                    className="absolute inset-0 hidden h-full w-full bg-white md:block"
                                     style={{
                                         backgroundImage: `url(${desktopImageUrl})`,
-                                        backgroundSize: 'contain',
+                                        backgroundSize: 'cover',
                                         backgroundPosition: 'center',
                                         backgroundRepeat: 'no-repeat',
                                     }}
                                 />
                                 <div
-                                    className="absolute inset-0 h-full w-full bg-slate-100 md:hidden"
+                                    className="absolute inset-0 h-full w-full bg-white md:hidden"
                                     style={{
                                         backgroundImage: `url(${mobileImageUrl})`,
-                                        backgroundSize: 'contain',
+                                        backgroundSize: 'cover',
                                         backgroundPosition: 'center',
                                         backgroundRepeat: 'no-repeat',
                                     }}
@@ -288,9 +288,9 @@ const CategoryBanner: React.FC<CategoryBannerProps> = ({
                                 <img
                                     src={mobileImageUrl}
                                     alt={banner.title || 'Category Banner'}
-                                    className="absolute inset-0 w-full h-full object-contain md:hidden"
+                                    className="absolute inset-0 w-full h-full object-cover md:hidden"
                                     style={{
-                                        objectFit: 'contain',
+                                        objectFit: 'cover',
                                         objectPosition: 'center',
                                     }}
                                     onError={(e) => {
@@ -309,9 +309,9 @@ const CategoryBanner: React.FC<CategoryBannerProps> = ({
                                 <img
                                     src={desktopImageUrl}
                                     alt={banner.title || 'Category Banner'}
-                                    className="absolute inset-0 hidden w-full h-full object-contain md:block"
+                                    className="absolute inset-0 hidden w-full h-full object-cover md:block"
                                     style={{
-                                        objectFit: 'contain',
+                                        objectFit: 'cover',
                                         objectPosition: 'center',
                                     }}
                                     onError={(e) => {

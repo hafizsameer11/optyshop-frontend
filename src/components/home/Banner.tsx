@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useState, type CSSProperties } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { getBanners, type GetBannersOptions } from '../../services/bannersService'
@@ -23,14 +23,14 @@ interface BannerMeta {
 export const HOME_HERO_BANNER_HEIGHT = '70vh'
 
 /**
- * Mobile/tablet: landscape frame that fills the viewport width (no tall letterbox bars).
+ * Mobile/tablet: let the supplied mobile artwork determine its own height so it is never cropped or letterboxed.
  * Desktop: solid viewport height (avoid Tailwind `min()` arbitrary values — they often fail to compile and collapse the hero).
  */
 export const HOME_HERO_BANNER_HEIGHT_CLASS =
-    'h-auto w-full aspect-[16/9] min-h-[11rem] max-h-[55vh] sm:aspect-[2/1] sm:min-h-[14rem] sm:max-h-[50vh] md:aspect-auto md:max-h-none md:min-h-[28rem] md:h-[70vh]'
+    'h-auto w-full md:aspect-auto md:max-h-none md:min-h-[28rem] md:h-[70vh]'
 
-/** Fit full artwork in the slot without cropping left/right edges */
-const HERO_IMAGE_FIT_CLASS = 'object-contain object-center'
+/** Desktop fills its fixed hero slot; mobile uses its intrinsic ratio (see the mobile image below). */
+const HERO_IMAGE_FIT_CLASS = 'object-cover object-center'
 
 interface BannerComponentProps {
     pageType?: 'home' | 'category' | 'subcategory' | 'sub_subcategory' | null;
@@ -59,6 +59,7 @@ const BannerComponent: React.FC<BannerComponentProps> = ({
     const [banners, setBanners] = useState<Banner[]>([])
     const [loading, setLoading] = useState(true)
     const [currentIndex, setCurrentIndex] = useState(0)
+    const [mobileImageRatios, setMobileImageRatios] = useState<Record<string, number>>({})
 
     useEffect(() => {
         let isCancelled = false
@@ -238,13 +239,19 @@ const BannerComponent: React.FC<BannerComponentProps> = ({
 
 
 
+    const activeBanner = banners[currentIndex]
+    const activeMobileImageUrl = activeBanner
+        ? getImageUrl(activeBanner.mobile_image_url?.trim() ? activeBanner.mobile_image_url : activeBanner.image_url)
+        : ''
+    const activeMobileImageRatio = mobileImageRatios[activeMobileImageUrl] || 16 / 9
+
     return (
         <section
             className={`relative w-full max-w-[100vw] overflow-hidden bg-white text-slate-800 ${!showNavbar ? 'pt-12 sm:pt-14 md:pt-16' : ''}`}
         >
             <div
-                className={`relative w-full overflow-hidden bg-slate-100 ${slideHeightClass}`}
-                style={slideHeightStyle}
+                className={`relative w-full overflow-hidden bg-white aspect-[var(--mobile-banner-ratio)] md:aspect-auto ${slideHeightClass}`}
+                style={{ ...slideHeightStyle, '--mobile-banner-ratio': String(activeMobileImageRatio) } as CSSProperties}
             >
                 {showNavbar && (
                     <div className="absolute top-0 left-0 right-0 z-30">
@@ -264,7 +271,7 @@ const BannerComponent: React.FC<BannerComponentProps> = ({
                         return (
                             <div
                                 key={banner.id || index}
-                                className="relative h-full min-h-0 w-full min-w-full shrink-0 grow-0 basis-full cursor-pointer bg-slate-100"
+                                className="relative h-full min-h-0 w-full min-w-full shrink-0 grow-0 basis-full cursor-pointer bg-white"
                                 onClick={() => {
                                     const meta = parseMeta(banner.meta)
                                     if (banner.link_url && !meta?.button1 && !meta?.button2) {
@@ -279,9 +286,19 @@ const BannerComponent: React.FC<BannerComponentProps> = ({
                                 <img
                                     src={mobileImageUrl}
                                     alt={banner.title || 'Banner'}
-                                    className={`absolute inset-0 z-[1] h-full w-full md:hidden ${HERO_IMAGE_FIT_CLASS}`}
+                                    className="absolute inset-0 z-[1] block h-full w-full object-contain md:hidden"
                                     loading={index === 0 ? 'eager' : 'lazy'}
                                     decoding="async"
+                                    onLoad={(event) => {
+                                        const image = event.currentTarget
+                                        if (!image.naturalWidth || !image.naturalHeight) return
+                                        const ratio = image.naturalWidth / image.naturalHeight
+                                        setMobileImageRatios((previous) =>
+                                            previous[mobileImageUrl] === ratio
+                                                ? previous
+                                                : { ...previous, [mobileImageUrl]: ratio }
+                                        )
+                                    }}
                                     onError={(e) => {
                                         const target = e.target as HTMLImageElement
                                         if (!target.dataset.fallbackTried) {
