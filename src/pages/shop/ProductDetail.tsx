@@ -941,6 +941,20 @@ const ProductDetail = () => {
         return result
     }, [product])
 
+    const sizeGuide = useMemo(() => {
+        const productType = String((product as any)?.product_type || '').toLowerCase()
+        const isSunglasses = productType === 'sunglasses' || productType === 'sun-glasses'
+        return {
+            title: isSunglasses ? 'Misure degli occhiali da sole' : 'Misure della montatura',
+            image: isSunglasses
+                ? '/assets/images/size-guide-sunglasses-it.png'
+                : '/assets/images/size-guide-eyeglasses-it.png',
+            alt: isSunglasses
+                ? 'Guida italiana alle misure degli occhiali da sole: larghezza lente, ponte e lunghezza asta'
+                : 'Guida italiana alle misure della montatura: larghezza lente, ponte e lunghezza asta',
+        }
+    }, [product])
+
     const contactLensColorOptions = useMemo(() => {
         if (!product || !isContactLens) return [] as Array<{ value: string; label: string }>
         const p = product as any
@@ -4406,7 +4420,7 @@ const ProductDetail = () => {
                                                     {t('shop.selectCaliber', 'Select Size (MM)')}
                                                     <button type="button" onClick={openMeasurementGuide} className={`relative inline-flex h-8 items-center gap-1 rounded-full px-2 text-sm font-bold shadow-sm transition ${hasOpenedMeasurementGuide ? 'bg-blue-100 text-blue-700 hover:bg-blue-200' : 'bg-blue-600 text-white hover:bg-blue-700 animate-pulse ring-4 ring-blue-200'}`} aria-label="Open measurement guide for Caliber, Ponte, and Asta" title="Measurement guide">
                                                         <span aria-hidden="true" className="text-base">ⓘ</span>
-                                                        <span className="text-xs">Guide</span>
+                                                        <span className="text-xs">Guida</span>
                                                     </button>
                                                 </label>
                                                 <div className="relative">
@@ -5773,16 +5787,16 @@ const ProductDetail = () => {
                                     {shouldShowFrameMeasurements && (
                                         <div className="mb-4 rounded-xl border border-blue-100 bg-blue-50/50 p-3">
                                             <div className="mb-2 flex items-center justify-between gap-3">
-                                                <p className="text-sm font-semibold text-blue-950">Frame measurements</p>
+                                                <p className="text-sm font-semibold text-blue-950">{sizeGuide.title}</p>
                                                 <button type="button" onClick={openMeasurementGuide} className={`relative inline-flex min-h-9 items-center gap-1.5 rounded-full px-3 text-sm font-bold shadow-sm transition ${hasOpenedMeasurementGuide ? 'bg-blue-100 text-blue-700 hover:bg-blue-200' : 'bg-blue-600 text-white hover:bg-blue-700 animate-pulse ring-4 ring-blue-200'}`} aria-label="Open measurement guide for Caliber, Ponte, and Asta" title="Measurement guide">
                                                     <span aria-hidden="true" className="text-lg">ⓘ</span>
-                                                    <span>Size guide</span>
+                                                    <span>Guida alle misure</span>
                                                 </button>
                                             </div>
-                                            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                                            <div className="grid grid-cols-3 gap-2 sm:gap-3">
                                             {frameMeasurementOptions.calibro.length > 0 && (
-                                                <div>
-                                                    <label className="mb-1.5 flex items-center gap-1 text-xs font-medium text-gray-500">
+                                                <div className="min-w-0">
+                                                    <label className="mb-1.5 flex items-center gap-1 text-[10px] font-medium text-gray-500 sm:text-xs">
                                                         {t('shop.filters.caliber', 'Calibro')}
                                                     </label>
                                                     <select
@@ -5798,7 +5812,7 @@ const ProductDetail = () => {
                                                                 setSelectedAsta('')
                                                             }
                                                         }}
-                                                        className="w-full cursor-pointer appearance-none rounded-lg border border-gray-300 bg-white py-2 pl-3 pr-8 text-sm text-gray-900 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+                                                        className="w-full cursor-pointer appearance-none rounded-lg border border-gray-300 bg-white py-2 pl-2 pr-5 text-xs text-gray-900 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500 sm:pl-3 sm:pr-8 sm:text-sm"
                                                     >
                                                         <option value="">
                                                             {t('shop.selectCaliber', 'Seleziona calibro')}
@@ -5811,15 +5825,15 @@ const ProductDetail = () => {
                                                     </select>
                                                 </div>
                                             )}
-                                            <div>
-                                                <label className="mb-1.5 flex items-center gap-1 text-xs font-medium text-gray-500">
+                                            <div className="min-w-0">
+                                                <label className="mb-1.5 flex items-center gap-1 text-[10px] font-medium text-gray-500 sm:text-xs">
                                                     {t('shop.filters.bridge', 'Ponte')}
                                                 </label>
                                                 <select
                                                     value={selectedPonte}
                                                     onChange={(e) => setSelectedPonte(e.target.value)}
                                                     disabled={ponteOptions.length === 0}
-                                                    className={`w-full appearance-none rounded-lg border py-2 pl-3 pr-8 text-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500 ${ponteOptions.length > 0 ? 'border-gray-300 bg-white text-gray-900' : 'border-gray-200 bg-gray-50 text-gray-400'}`}
+                                                    className={`w-full appearance-none rounded-lg border py-2 pl-2 pr-5 text-xs focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500 sm:pl-3 sm:pr-8 sm:text-sm ${ponteOptions.length > 0 ? 'border-gray-300 bg-white text-gray-900' : 'border-gray-200 bg-gray-50 text-gray-400'}`}
                                                 >
                                                     <option value="">
                                                         {ponteOptions.length > 0
@@ -5835,15 +5849,15 @@ const ProductDetail = () => {
                                                     ))}
                                                 </select>
                                             </div>
-                                            <div>
-                                                <label className="mb-1.5 flex items-center gap-1 text-xs font-medium text-gray-500">
+                                            <div className="min-w-0">
+                                                <label className="mb-1.5 flex items-center gap-1 text-[10px] font-medium text-gray-500 sm:text-xs">
                                                     {t('shop.filters.temples', 'Asta')}
                                                 </label>
                                                 <select
                                                     value={selectedAsta}
                                                     onChange={(e) => setSelectedAsta(e.target.value)}
                                                     disabled={astaOptions.length === 0}
-                                                    className={`w-full appearance-none rounded-lg border py-2 pl-3 pr-8 text-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500 ${astaOptions.length > 0 ? 'border-gray-300 bg-white text-gray-900' : 'border-gray-200 bg-gray-50 text-gray-400'}`}
+                                                    className={`w-full appearance-none rounded-lg border py-2 pl-2 pr-5 text-xs focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500 sm:pl-3 sm:pr-8 sm:text-sm ${astaOptions.length > 0 ? 'border-gray-300 bg-white text-gray-900' : 'border-gray-200 bg-gray-50 text-gray-400'}`}
                                                 >
                                                     <option value="">
                                                         {astaOptions.length > 0
@@ -6872,7 +6886,7 @@ const ProductDetail = () => {
                     className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/70 p-3 sm:p-6"
                     role="dialog"
                     aria-modal="true"
-                    aria-label="Eyeglass frame measurement guide"
+                    aria-label={sizeGuide.title}
                     onMouseDown={() => setShowMeasurementGuide(false)}
                 >
                     <div
@@ -6883,13 +6897,13 @@ const ProductDetail = () => {
                             type="button"
                             onClick={() => setShowMeasurementGuide(false)}
                             className="absolute right-2 top-2 z-10 rounded-full bg-slate-900/80 px-3 py-1.5 text-sm font-semibold text-white hover:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 sm:right-4 sm:top-4"
-                            aria-label="Close frame measurement guide"
+                            aria-label="Chiudi guida alle misure"
                         >
-                            Close
+                            Chiudi
                         </button>
                         <img
-                            src="/assets/images/eyeglass-frame-measurements-guide.png"
-                            alt="Guide showing lens width, bridge width, and temple length on eyeglass frames"
+                            src={sizeGuide.image}
+                            alt={sizeGuide.alt}
                             className="h-auto max-h-[88vh] w-full object-contain"
                         />
                     </div>
