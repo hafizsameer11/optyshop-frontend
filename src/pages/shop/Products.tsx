@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback, useMemo } from 'react'
+import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react'
 import { Link, useSearchParams, useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import Navbar from '../../components/Navbar'
@@ -84,6 +84,7 @@ const Products: React.FC = () => {
     const [lensCoating, setLensCoating] = useState<string>('')
     
     const [currentPage, setCurrentPage] = useState(1)
+    const shouldScrollAfterPageChange = useRef(false)
     const [sortBy, setSortBy] = useState<string>('newest') // 'newest', 'oldest', 'price_low', 'price_high', 'name'
     const [selectedProductForTryOn, setSelectedProductForTryOn] = useState<Product | null>(null)
     const [showTryOnModal, setShowTryOnModal] = useState(false)
@@ -684,9 +685,22 @@ const Products: React.FC = () => {
     }, [selectedCategory, selectedSubcategory, searchTerm, minPrice, maxPrice, gender, selectedColor, brand, inStockOnly, lensType, lensCoating, currentPage, sortBy, currentSection, location.pathname, frameShape, frameMaterial, isFeaturedOnly, baseCurve, diameter, replacementPeriod, caliber, bridge, temples, frameWidth])
 
 
+    useEffect(() => {
+        if (!shouldScrollAfterPageChange.current) return
+        shouldScrollAfterPageChange.current = false
+
+        // Run after the new page state has painted; this avoids the browser retaining
+        // the old pagination button's scroll position while the product grid reloads.
+        const frame = window.requestAnimationFrame(() => {
+            window.scrollTo({ top: 0, left: 0, behavior: 'smooth' })
+        })
+        return () => window.cancelAnimationFrame(frame)
+    }, [currentPage])
+
     const handlePageChange = (newPage: number) => {
+        if (newPage === currentPage) return
+        shouldScrollAfterPageChange.current = true
         setCurrentPage(newPage)
-        window.scrollTo({ top: 0, behavior: 'smooth' })
     }
 
     return (

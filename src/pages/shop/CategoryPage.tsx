@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo, useCallback } from 'react'
+import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react'
 import { useParams, useNavigate, Link, Navigate } from 'react-router-dom'
 import { COLLECTIONS_ALL_PATH } from '../../utils/collectionPaths'
 import { useTranslation } from 'react-i18next'
@@ -100,12 +100,23 @@ const CategoryPage: React.FC = () => {
         pages: 0
     })
     const [currentPage, setCurrentPage] = useState(1)
+    const shouldScrollAfterPageChange = useRef(false)
     const [filtersOpen, setFiltersOpen] = useState(false)
+
+    useEffect(() => {
+        if (!shouldScrollAfterPageChange.current) return
+        shouldScrollAfterPageChange.current = false
+
+        const frame = window.requestAnimationFrame(() => {
+            window.scrollTo({ top: 0, left: 0, behavior: 'smooth' })
+        })
+        return () => window.cancelAnimationFrame(frame)
+    }, [currentPage])
 
     const handlePageChange = (newPage: number) => {
         if (newPage === currentPage) return
+        shouldScrollAfterPageChange.current = true
         setCurrentPage(newPage)
-        window.scrollTo({ top: 0, behavior: 'smooth' })
     }
 
     // Enhanced Filter states
