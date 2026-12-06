@@ -1,5 +1,4 @@
 import React, { useState } from 'react'
-import { Link } from 'react-router-dom'
 import CredentialsRequestModal from './CredentialsRequestModal'
 import ContactSupportModal from './ContactSupportModal'
 
@@ -39,12 +38,6 @@ const SupportOptionsSection: React.FC = () => {
                                     <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-blue-900"></span>
                                 </span>
                             </h2>
-                            <Link
-                                to="/help-center"
-                                className="inline-block rounded-lg bg-blue-900 text-white font-semibold px-6 py-3 hover:bg-blue-800 transition-colors mb-6 md:mb-8 text-sm md:text-base"
-                            >
-                                Visit the help center
-                            </Link>
                             <p className="text-base md:text-lg text-gray-700 mb-6 md:mb-8 leading-relaxed">
                                 Do you have a problem that requires assistance? Would you like to optimize your Fittingbox solutions and speak with one of our Customer Success Managers?
                             </p>

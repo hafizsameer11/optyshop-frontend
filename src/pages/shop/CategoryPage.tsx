@@ -102,6 +102,12 @@ const CategoryPage: React.FC = () => {
     const [currentPage, setCurrentPage] = useState(1)
     const [filtersOpen, setFiltersOpen] = useState(false)
 
+    const handlePageChange = (newPage: number) => {
+        if (newPage === currentPage) return
+        setCurrentPage(newPage)
+        window.scrollTo({ top: 0, behavior: 'smooth' })
+    }
+
     // Enhanced Filter states
     const [searchTerm, setSearchTerm] = useState('')
     const [lensType, setLensType] = useState<string>('')
@@ -1227,7 +1233,7 @@ const CategoryPage: React.FC = () => {
                                     {pagination.pages > 1 && (
                                         <div className="flex justify-center items-center gap-4 mt-12">
                                             <button
-                                                onClick={() => setCurrentPage(Math.max(1, currentPage - 1))}
+                                                onClick={() => handlePageChange(Math.max(1, currentPage - 1))}
                                                 disabled={currentPage === 1}
                                                 className="px-6 py-3 bg-white border-2 border-gray-300 text-gray-700 rounded-xl font-semibold disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-50 hover:border-gray-400 transition-all duration-200 transform hover:scale-105 shadow-md"
                                             >
@@ -1242,7 +1248,7 @@ const CategoryPage: React.FC = () => {
                                             </div>
                                             
                                             <button
-                                                onClick={() => setCurrentPage(Math.min(pagination.pages, currentPage + 1))}
+                                                onClick={() => handlePageChange(Math.min(pagination.pages, currentPage + 1))}
                                                 disabled={currentPage === pagination.pages}
                                                 className="px-6 py-3 bg-white border-2 border-gray-300 text-gray-700 rounded-xl font-semibold disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-50 hover:border-gray-400 transition-all duration-200 transform hover:scale-105 shadow-md"
                                             >

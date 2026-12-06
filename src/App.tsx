@@ -14,7 +14,6 @@ const OpticalInstruments = lazy(() => import('./pages/products/OpticalInstrument
 const Viewer3D = lazy(() => import('./pages/products/Viewer3D'))
 const PDMeasurement = lazy(() => import('./pages/products/PDMeasurement'))
 const OpenInnovation = lazy(() => import('./pages/products/OpenInnovation'))
-const Online = lazy(() => import('./pages/solutions/Online'))
 const ThreeDResources = lazy(() => import('./pages/solutions/ThreeDResources'))
 const InStore = lazy(() => import('./pages/solutions/InStore'))
 const Ecommerce = lazy(() => import('./pages/solutions/Ecommerce'))
@@ -29,14 +28,11 @@ const CaseStudies = lazy(() => import('./pages/resources/CaseStudies'))
 const CaseStudyDetail = lazy(() => import('./pages/resources/CaseStudyDetail'))
 const HQPackshots = lazy(() => import('./pages/resources/HQPackshots'))
 const Support = lazy(() => import('./pages/resources/Support'))
-const HelpCenter = lazy(() => import('./pages/resources/HelpCenter'))
 const GuidesAndWebinars = lazy(() => import('./pages/resources/GuidesAndWebinars'))
 const Blog = lazy(() => import('./pages/resources/Blog'))
 const BlogDetail = lazy(() => import('./pages/resources/BlogDetail'))
 const OurHistory = lazy(() => import('./pages/whoWeAre/OurHistory'))
-const OurTechnology = lazy(() => import('./pages/whoWeAre/OurTechnology'))
 const JoinUs = lazy(() => import('./pages/whoWeAre/JoinUs'))
-const JobOpportunities = lazy(() => import('./pages/whoWeAre/JobOpportunities'))
 const JobApplication = lazy(() => import('./pages/whoWeAre/JobApplication'))
 const Products = lazy(() => import('./pages/shop/Products'))
 const ProductDetail = lazy(() => import('./pages/shop/ProductDetail'))
@@ -95,7 +91,8 @@ function App() {
                         <Route path="/3d-viewer" element={<Viewer3D />} />
                         <Route path="/pd-measurement" element={<PDMeasurement />} />
                         <Route path="/open-innovation" element={<OpenInnovation />} />
-                        <Route path="/online" element={<Online />} />
+                        {/* Temporarily suspended public pages. Keep source files intact for reactivation. */}
+                        <Route path="/online" element={<Navigate to="/" replace />} />
                         <Route path="/3d-resources" element={<ThreeDResources />} />
                         <Route path="/in-store" element={<InStore />} />
                         <Route path="/ecommerce" element={<Ecommerce />} />
@@ -110,7 +107,7 @@ function App() {
                         <Route path="/case-studies/:slug" element={<CaseStudyDetail />} />
                         <Route path="/hq-packshots" element={<HQPackshots />} />
                         <Route path="/support" element={<Support />} />
-                        <Route path="/help-center" element={<HelpCenter />} />
+                        <Route path="/help-center" element={<Navigate to="/" replace />} />
                         <Route path="/guides-and-webinars" element={<GuidesAndWebinars />} />
                         <Route path="/blog" element={<Blog />} />
                         <Route path="/blog/:slug" element={<BlogDetail />} />
@@ -118,9 +115,9 @@ function App() {
                         <Route path="/pages/terms-of-use" element={<TermsOfService />} />
                         <Route path="/pages/:slug" element={<PageDetail />} />
                         <Route path="/our-history" element={<OurHistory />} />
-                        <Route path="/our-technology" element={<OurTechnology />} />
+                        <Route path="/our-technology" element={<Navigate to="/" replace />} />
                         <Route path="/join-us" element={<JoinUs />} />
-                        <Route path="/job-opportunities" element={<JobOpportunities />} />
+                        <Route path="/job-opportunities" element={<Navigate to="/" replace />} />
                         <Route path="/job-application/:jobId" element={<JobApplication />} />
                         <Route path="/shop" element={<Products />} />
                         <Route path="/shop/flash-offers" element={<FlashOffers />} />

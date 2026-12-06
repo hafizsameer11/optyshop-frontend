@@ -31,10 +31,6 @@ const TermsOfService: React.FC = () => {
           </h1>
 
           <div className="prose prose-lg max-w-none text-gray-700 leading-relaxed">
-            <p className="text-sm text-gray-500 italic mb-6">
-              BOZZA DA COMPLETARE E VERIFICARE PRIMA DELLA PUBBLICAZIONE · Aggiornamento: 23 novembre 2026
-            </p>
-
             <h2 className="text-2xl font-bold text-gray-900 mt-8 mb-4">1. Titolare del sito e venditore</h2>
             <p>
               Il sito <strong>www.optyshops.it</strong> è gestito da Erremme Group S.r.l., con sede legale indicata in Viale Crotone 37/C, Catanzaro Lido (CZ), Italia. Partita IVA: 03262010790. Numero REA/Registro imprese: Cz-192829. Contatti per assistenza e reclami: info@optyshops.it; Telefono: 800-925225. I dati societari devono essere verificati con una visura camerale prima della pubblicazione.

@@ -52,12 +52,6 @@ const HomeShoppingInfoSection: React.FC = () => {
             body: t('home.shoppingInfo.helpDesc'),
             links: (
                 <div className="mt-3 flex flex-wrap gap-3 text-sm font-semibold">
-                    <Link to="/help-center" className="text-blue-700 hover:text-blue-900 underline-offset-2 hover:underline">
-                        {t('home.shoppingInfo.helpLink')}
-                    </Link>
-                    <span className="text-slate-300" aria-hidden>
-                        ·
-                    </span>
                     <Link to="/contact" className="text-blue-700 hover:text-blue-900 underline-offset-2 hover:underline">
                         {t('home.shoppingInfo.contactLink')}
                     </Link>
