@@ -50,7 +50,7 @@ export async function submitContactForm(
   if (web3Key) {
     const body = {
       access_key: web3Key,
-      subject: 'New contact form — OptyShop',
+      subject: 'New contact form — Opty Shops',
       from_name: `${payload.firstName} ${payload.lastName}`.trim(),
       email: payload.email,
       message: [

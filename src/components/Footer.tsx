@@ -106,7 +106,7 @@ const Footer: React.FC = () => {
                                 OS
                             </div>
                             <span className="text-xl font-bold tracking-[0.35em] uppercase text-white">
-                                OPTISHOP
+                                OPTYSHOPS
                             </span>
                         </div>
                         <p className="text-sm text-slate-400 mb-4">
@@ -191,7 +191,7 @@ const Footer: React.FC = () => {
 
                 <div className="border-t border-white/20 pt-6 pb-4">
                     <div className="flex flex-col sm:flex-row items-center justify-center gap-2 text-sm text-slate-400">
-                        <span>{label('footer.copyright', '© OptiShop 2025')}</span>
+                        <span>{label('footer.copyright', '© Opty Shops 2025')}</span>
                         <span className="hidden sm:inline">•</span>
                         <a href="/pages/terms-of-use" className="underline hover:text-white transition-colors">
                             {label('footer.termsOfUse', 'Condizioni di utilizzo')}

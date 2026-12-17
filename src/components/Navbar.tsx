@@ -213,7 +213,7 @@ const Navbar: React.FC = () => {
                         <span className="text-[10px] font-bold text-white md:text-sm">OS</span>
                     </div>
                     <span className="hidden text-xs font-bold uppercase tracking-wide text-white transition-colors group-hover:text-cyan-200 sm:inline md:text-base">
-                        OPTISHOP
+                        OPTYSHOPS
                     </span>
                 </Link>
 

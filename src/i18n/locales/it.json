@@ -108,7 +108,7 @@
     "trustedBrands": {
       "titlePart1": "Si fidano già",
       "titlePart2": "di noi",
-      "showcaseSubtitle": "Brand e partner dell'ottica nell'ecosistema OptiShop — qualità su cui puoi contare quando acquisti."
+      "showcaseSubtitle": "Brand e partner dell'ottica nell'ecosistema Opty Shops — qualità su cui puoi contare quando acquisti."
     },
     "purchasingJourney": {
       "titlePart1": "Un'esperienza coinvolgente per",
@@ -413,7 +413,7 @@
       "title": "Bentornato",
       "subtitle": "Accedi al tuo",
       "account": "account",
-      "description": "Accedi al tuo account OptiShop per continuare gli acquisti e gestire i tuoi ordini.",
+      "description": "Accedi al tuo account Opty Shops per continuare gli acquisti e gestire i tuoi ordini.",
       "signIn": "Accedi",
       "signingIn": "Accesso in corso...",
       "emailAddress": "Indirizzo Email",
@@ -421,7 +421,7 @@
       "enterEmail": "Inserisci la tua email",
       "enterPassword": "Inserisci la tua password",
       "forgotPassword": "Password dimenticata?",
-      "newToOptiShop": "Nuovo su OptiShop?",
+      "newToOptiShop": "Nuovo su Opty Shops?",
       "dontHaveAccount": "Non hai un account?",
       "createAccount": "Crea Account",
       "emailRequired": "L'email è obbligatoria",
@@ -450,7 +450,7 @@
     },
     "resetPassword": {
       "title": "Imposta una nuova password",
-      "description": "Scegli una password sicura per il tuo account OptiShop.",
+      "description": "Scegli una password sicura per il tuo account Opty Shops.",
       "heading": "Nuova password",
       "newPassword": "Nuova password",
       "confirmPassword": "Conferma password",
@@ -469,7 +469,7 @@
     "register": {
       "title": "Crea Account",
       "subtitle": "Unisciti a",
-      "optiShop": "OptiShop",
+      "optiShop": "Opty Shops",
       "today": "oggi",
       "description": "Registrati per iniziare con la prova virtuale ed esplorare la nostra collezione di occhiali.",
       "createAccount": "Crea Account",
@@ -494,7 +494,7 @@
       "confirmPasswordRequired": "Conferma la tua password",
       "passwordsDontMatch": "Le password non corrispondono",
       "welcomeMessage": "Bentornato! Inserisci le tue credenziali.",
-      "joinMessage": "Unisciti a OptiShop e inizia oggi il tuo viaggio con gli occhiali.",
+      "joinMessage": "Unisciti a Opty Shops e inizia oggi il tuo viaggio con gli occhiali.",
       "alreadyMember": "Già membro?",
       "alreadyHaveAccount": "Hai già un account?",
       "signIn": "Accedi",
@@ -613,7 +613,7 @@
     "joinUs": "Unisciti a noi",
     "followUs": "Seguici",
     "contactUs": "Contattaci",
-    "copyright": "© OptiShop 2025",
+    "copyright": "© Opty Shops 2025",
     "termsOfUse": "Condizioni di utilizzo",
     "privacyLegal": "Privacy e note legali",
     "products": "Prodotti",

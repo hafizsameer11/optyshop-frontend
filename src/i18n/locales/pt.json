@@ -108,7 +108,7 @@
     "trustedBrands": {
       "titlePart1": "Eles já",
       "titlePart2": "confiam em nós",
-      "showcaseSubtitle": "Marcas e parceiros de referência no ecossistema OptiShop — qualidade em que pode confiar ao comprar."
+      "showcaseSubtitle": "Marcas e parceiros de referência no ecossistema Opty Shops — qualidade em que pode confiar ao comprar."
     },
     "purchasingJourney": {
       "titlePart1": "Uma experiência envolvente para",
@@ -397,7 +397,7 @@
       "title": "Bem-vindo de Volta",
       "subtitle": "Entre na sua",
       "account": "conta",
-      "description": "Acesse sua conta OptiShop para continuar comprando e gerenciar seus pedidos.",
+      "description": "Acesse sua conta Opty Shops para continuar comprando e gerenciar seus pedidos.",
       "signIn": "Entrar",
       "signingIn": "Entrando...",
       "emailAddress": "Endereço de E-mail",
@@ -405,7 +405,7 @@
       "enterEmail": "Digite seu e-mail",
       "enterPassword": "Digite sua senha",
       "forgotPassword": "Esqueceu a senha?",
-      "newToOptiShop": "Novo no OptiShop?",
+      "newToOptiShop": "Novo no Opty Shops?",
       "dontHaveAccount": "Não tem uma conta?",
       "createAccount": "Criar Conta",
       "emailRequired": "O e-mail é obrigatório",
@@ -419,7 +419,7 @@
     "register": {
       "title": "Criar Conta",
       "subtitle": "Junte-se ao",
-      "optiShop": "OptiShop",
+      "optiShop": "Opty Shops",
       "today": "hoje",
       "description": "Cadastre-se para começar com a experimentação virtual e explorar nossa coleção de óculos.",
       "createAccount": "Criar Conta",
@@ -444,7 +444,7 @@
       "confirmPasswordRequired": "Por favor, confirme sua senha",
       "passwordsDontMatch": "As senhas não coincidem",
       "welcomeMessage": "Bem-vindo de volta! Por favor, insira suas credenciais.",
-      "joinMessage": "Junte-se ao OptiShop e comece sua jornada de óculos hoje.",
+      "joinMessage": "Junte-se ao Opty Shops e comece sua jornada de óculos hoje.",
       "alreadyMember": "Já é membro?",
       "alreadyHaveAccount": "Já tem uma conta?",
       "signIn": "Entrar",
@@ -563,7 +563,7 @@
     "joinUs": "Junte-se a nós",
     "followUs": "Siga-nos",
     "contactUs": "Fale conosco",
-    "copyright": "© OptiShop 2025",
+    "copyright": "© Opty Shops 2025",
     "termsOfUse": "Termos de uso",
     "privacyLegal": "Privacidade e Legal",
     "products": "Produtos",

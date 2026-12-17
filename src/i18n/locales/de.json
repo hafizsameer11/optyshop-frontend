@@ -108,7 +108,7 @@
     "trustedBrands": {
       "titlePart1": "Sie vertrauen uns",
       "titlePart2": "bereits",
-      "showcaseSubtitle": "Führende Brillenmarken und Partner im OptiShop-Ökosystem — Qualität, der Sie beim Einkaufen vertrauen können."
+      "showcaseSubtitle": "Führende Brillenmarken und Partner im Opty Shops-Ökosystem — Qualität, der Sie beim Einkaufen vertrauen können."
     },
     "purchasingJourney": {
       "titlePart1": "Ein ansprechendes Erlebnis zur",
@@ -397,7 +397,7 @@
       "title": "Willkommen Zurück",
       "subtitle": "Melden Sie sich in Ihrem",
       "account": "Konto an",
-      "description": "Greifen Sie auf Ihr OptiShop-Konto zu, um weiter einzukaufen und Ihre Bestellungen zu verwalten.",
+      "description": "Greifen Sie auf Ihr Opty Shops-Konto zu, um weiter einzukaufen und Ihre Bestellungen zu verwalten.",
       "signIn": "Anmelden",
       "signingIn": "Wird angemeldet...",
       "emailAddress": "E-Mail-Adresse",
@@ -405,7 +405,7 @@
       "enterEmail": "Geben Sie Ihre E-Mail ein",
       "enterPassword": "Geben Sie Ihr Passwort ein",
       "forgotPassword": "Passwort vergessen?",
-      "newToOptiShop": "Neu bei OptiShop?",
+      "newToOptiShop": "Neu bei Opty Shops?",
       "dontHaveAccount": "Haben Sie kein Konto?",
       "createAccount": "Konto Erstellen",
       "emailRequired": "E-Mail ist erforderlich",
@@ -419,7 +419,7 @@
     "register": {
       "title": "Konto Erstellen",
       "subtitle": "Treten Sie",
-      "optiShop": "OptiShop",
+      "optiShop": "Opty Shops",
       "today": "heute bei",
       "description": "Registrieren Sie sich, um mit dem virtuellen Anprobieren zu beginnen und unsere Brillenkollektion zu erkunden.",
       "createAccount": "Konto Erstellen",
@@ -444,7 +444,7 @@
       "confirmPasswordRequired": "Bitte bestätigen Sie Ihr Passwort",
       "passwordsDontMatch": "Die Passwörter stimmen nicht überein",
       "welcomeMessage": "Willkommen zurück! Bitte geben Sie Ihre Anmeldedaten ein.",
-      "joinMessage": "Treten Sie OptiShop bei und beginnen Sie heute Ihre Brillenreise.",
+      "joinMessage": "Treten Sie Opty Shops bei und beginnen Sie heute Ihre Brillenreise.",
       "alreadyMember": "Bereits Mitglied?",
       "alreadyHaveAccount": "Haben Sie bereits ein Konto?",
       "signIn": "Anmelden",
@@ -563,7 +563,7 @@
     "joinUs": "Mitmachen",
     "followUs": "Folge uns",
     "contactUs": "Kontakt",
-    "copyright": "© OptiShop 2025",
+    "copyright": "© Opty Shops 2025",
     "termsOfUse": "Nutzungsbedingungen",
     "privacyLegal": "Datenschutz & Rechtliches",
     "products": "Produkte",

@@ -12,7 +12,13 @@ export const getProxiedImageUrl = (imageUrl: string | null | undefined): string 
         return '';
     }
 
-    const cleanedUrl = imageUrl.trim();
+    let cleanedUrl = imageUrl.trim();
+
+    // Browsers block HTTP media on the HTTPS storefront. Upgrade external media
+    // before returning it; hosts without HTTPS were already unusable in this context.
+    if (window.location.protocol === 'https:' && cleanedUrl.startsWith('http://')) {
+        cleanedUrl = `https://${cleanedUrl.slice('http://'.length)}`;
+    }
 
     // If it's already a relative path or same origin, return as is
     if (cleanedUrl.startsWith('/') || cleanedUrl.startsWith(window.location.origin)) {

@@ -78,7 +78,7 @@
     "trustedBrands": {
       "titlePart1": "Ya confían",
       "titlePart2": "en nosotros",
-      "showcaseSubtitle": "Marcas y socios líderes en el ecosistema OptiShop — calidad en la que puedes confiar al comprar."
+      "showcaseSubtitle": "Marcas y socios líderes en el ecosistema Opty Shops — calidad en la que puedes confiar al comprar."
     },
     "purchasingJourney": {
       "titlePart1": "Una experiencia atractiva para",
@@ -371,7 +371,7 @@
       "title": "Bienvenido de Nuevo",
       "subtitle": "Inicia sesión en tu",
       "account": "cuenta",
-      "description": "Accede a tu cuenta OptiShop para continuar comprando y gestionar tus pedidos.",
+      "description": "Accede a tu cuenta Opty Shops para continuar comprando y gestionar tus pedidos.",
       "signIn": "Iniciar Sesión",
       "signingIn": "Iniciando sesión...",
       "emailAddress": "Dirección de Correo Electrónico",
@@ -379,7 +379,7 @@
       "enterEmail": "Ingresa tu correo electrónico",
       "enterPassword": "Ingresa tu contraseña",
       "forgotPassword": "¿Olvidaste tu contraseña?",
-      "newToOptiShop": "¿Nuevo en OptiShop?",
+      "newToOptiShop": "¿Nuevo en Opty Shops?",
       "dontHaveAccount": "¿No tienes una cuenta?",
       "createAccount": "Crear Cuenta",
       "emailRequired": "El correo electrónico es obligatorio",
@@ -393,7 +393,7 @@
     "register": {
       "title": "Crear Cuenta",
       "subtitle": "Únete a",
-      "optiShop": "OptiShop",
+      "optiShop": "Opty Shops",
       "today": "hoy",
       "description": "Regístrate para comenzar con la prueba virtual y explorar nuestra colección de gafas.",
       "createAccount": "Crear Cuenta",
@@ -418,7 +418,7 @@
       "confirmPasswordRequired": "Por favor confirma tu contraseña",
       "passwordsDontMatch": "Las contraseñas no coinciden",
       "welcomeMessage": "¡Bienvenido de nuevo! Por favor ingresa tus credenciales.",
-      "joinMessage": "Únete a OptiShop y comienza tu viaje de gafas hoy.",
+      "joinMessage": "Únete a Opty Shops y comienza tu viaje de gafas hoy.",
       "alreadyMember": "¿Ya eres miembro?",
       "alreadyHaveAccount": "¿Ya tienes una cuenta?",
       "signIn": "Iniciar Sesión",
@@ -472,7 +472,7 @@
     "joinUs": "Únete a nosotros",
     "followUs": "Síguenos",
     "contactUs": "Contáctanos",
-    "copyright": "© OptiShop 2025",
+    "copyright": "© Opty Shops 2025",
     "termsOfUse": "Términos de uso",
     "privacyLegal": "Privacidad y Legal",
     "products": "Productos",

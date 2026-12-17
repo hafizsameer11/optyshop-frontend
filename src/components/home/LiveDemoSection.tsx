@@ -131,7 +131,7 @@ const LiveDemoSection: React.FC = () => {
                 <div className="relative overflow-hidden image-cover rounded-3xl shadow-2xl h-[630px]">
                     <img
                         src="/assets/images/virtual-try.jpg"
-                        alt="OptiShop eyewear showcase"
+                        alt="Opty Shops eyewear showcase"
                         className="h-full w-full object-cover"
                     />
                 </div>
@@ -140,7 +140,7 @@ const LiveDemoSection: React.FC = () => {
                 <div className="bg-white rounded-3xl shadow-[0_20px_45px_rgba(14,30,37,0.08)] p-8 space-y-6 border border-slate-100">
                     <div className="text-center lg:text-left space-y-2">
                         <p className="text-slate-600 text-sm uppercase tracking-[0.35em]">Interested?</p>
-                        <h2 className="text-2xl font-semibold text-slate-800">Interested in the OptiShop solution?</h2>
+                        <h2 className="text-2xl font-semibold text-slate-800">Interested in the Opty Shops solution?</h2>
                         <p className="text-xl text-blue-700 font-semibold">Book a live demo</p>
                     </div>
 

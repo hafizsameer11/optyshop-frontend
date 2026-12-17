@@ -108,7 +108,7 @@
     "trustedBrands": {
       "titlePart1": "Ils nous",
       "titlePart2": "font déjà confiance",
-      "showcaseSubtitle": "Marques et partenaires de référence dans l'écosystème OptiShop — une qualité sur laquelle vous pouvez compter."
+      "showcaseSubtitle": "Marques et partenaires de référence dans l'écosystème Opty Shops — une qualité sur laquelle vous pouvez compter."
     },
     "purchasingJourney": {
       "titlePart1": "Une expérience engageante pour",
@@ -397,7 +397,7 @@
       "title": "Bon Retour",
       "subtitle": "Connectez-vous à votre",
       "account": "compte",
-      "description": "Accédez à votre compte OptiShop pour continuer vos achats et gérer vos commandes.",
+      "description": "Accédez à votre compte Opty Shops pour continuer vos achats et gérer vos commandes.",
       "signIn": "Se Connecter",
       "signingIn": "Connexion en cours...",
       "emailAddress": "Adresse E-mail",
@@ -405,7 +405,7 @@
       "enterEmail": "Entrez votre e-mail",
       "enterPassword": "Entrez votre mot de passe",
       "forgotPassword": "Mot de passe oublié?",
-      "newToOptiShop": "Nouveau sur OptiShop?",
+      "newToOptiShop": "Nouveau sur Opty Shops?",
       "dontHaveAccount": "Vous n'avez pas de compte?",
       "createAccount": "Créer un Compte",
       "emailRequired": "L'e-mail est requis",
@@ -419,7 +419,7 @@
     "register": {
       "title": "Créer un Compte",
       "subtitle": "Rejoignez",
-      "optiShop": "OptiShop",
+      "optiShop": "Opty Shops",
       "today": "aujourd'hui",
       "description": "Inscrivez-vous pour commencer avec l'essai virtuel et explorer notre collection de lunettes.",
       "createAccount": "Créer un Compte",
@@ -444,7 +444,7 @@
       "confirmPasswordRequired": "Veuillez confirmer votre mot de passe",
       "passwordsDontMatch": "Les mots de passe ne correspondent pas",
       "welcomeMessage": "Bon retour! Veuillez entrer vos identifiants.",
-      "joinMessage": "Rejoignez OptiShop et commencez votre parcours de lunettes aujourd'hui.",
+      "joinMessage": "Rejoignez Opty Shops et commencez votre parcours de lunettes aujourd'hui.",
       "alreadyMember": "Déjà membre?",
       "alreadyHaveAccount": "Vous avez déjà un compte?",
       "signIn": "Se Connecter",
@@ -563,7 +563,7 @@
     "joinUs": "Rejoignez-nous",
     "followUs": "Suivez-nous",
     "contactUs": "Nous contacter",
-    "copyright": "© OptiShop 2025",
+    "copyright": "© Opty Shops 2025",
     "termsOfUse": "Conditions d'utilisation",
     "privacyLegal": "Confidentialité et mentions légales",
     "products": "Produits",
