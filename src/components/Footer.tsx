@@ -144,11 +144,6 @@ const Footer: React.FC = () => {
                         </div>
                         <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-2.5 text-sm text-slate-400 mb-6">
                             <li>
-                                <Link to="/blog" className="hover:text-white transition-colors font-medium text-slate-300">
-                                    {label('resources.blog', 'Blog')}
-                                </Link>
-                            </li>
-                            <li>
                                 <Link to="/shop" className="hover:text-white transition-colors">
                                     {label('footer.shop', 'Negozio')}
                                 </Link>

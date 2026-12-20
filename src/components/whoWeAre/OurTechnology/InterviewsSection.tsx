@@ -1,5 +1,4 @@
 import React from 'react'
-import { Link } from 'react-router-dom'
 
 interface InterviewCard {
     id: number
@@ -130,15 +129,6 @@ const InterviewsSection: React.FC = () => {
                                         {interview.description}
                                     </p>
 
-                                    {/* Learn More Link */}
-                                    <div className="pt-2">
-                                        <Link
-                                            to="/blog"
-                                            className="text-blue-600 hover:text-blue-800 underline font-medium text-sm md:text-base cursor-pointer"
-                                        >
-                                            Learn more
-                                        </Link>
-                                    </div>
                                 </div>
                             </div>
                         ))}

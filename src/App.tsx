@@ -29,8 +29,6 @@ const CaseStudyDetail = lazy(() => import('./pages/resources/CaseStudyDetail'))
 const HQPackshots = lazy(() => import('./pages/resources/HQPackshots'))
 const Support = lazy(() => import('./pages/resources/Support'))
 const GuidesAndWebinars = lazy(() => import('./pages/resources/GuidesAndWebinars'))
-const Blog = lazy(() => import('./pages/resources/Blog'))
-const BlogDetail = lazy(() => import('./pages/resources/BlogDetail'))
 const OurHistory = lazy(() => import('./pages/whoWeAre/OurHistory'))
 const JoinUs = lazy(() => import('./pages/whoWeAre/JoinUs'))
 const JobApplication = lazy(() => import('./pages/whoWeAre/JobApplication'))
@@ -109,8 +107,8 @@ function App() {
                         <Route path="/support" element={<Support />} />
                         <Route path="/help-center" element={<Navigate to="/" replace />} />
                         <Route path="/guides-and-webinars" element={<GuidesAndWebinars />} />
-                        <Route path="/blog" element={<Blog />} />
-                        <Route path="/blog/:slug" element={<BlogDetail />} />
+                        {/* Blog routes are intentionally unavailable to the public. Keep page files/data for reactivation. */}
+                        <Route path="/blog/*" element={<Navigate to="/" replace />} />
                         <Route path="/pages/privacy-policy" element={<PrivacyPolicy />} />
                         <Route path="/pages/terms-of-use" element={<TermsOfService />} />
                         <Route path="/pages/:slug" element={<PageDetail />} />
